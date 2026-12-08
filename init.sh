@@ -17,11 +17,17 @@ uv venv --python 3.12 --allow-existing
 
 # 3. Dépendances du projet
 uv pip install -r requirements.txt
+uv pip install -r docs-requirements.txt
 
 # 4. Packages dbt et vérification de la connexion
 cd real_estate_analysis
 uv run dbt deps --profiles-dir .
 uv run dbt debug --profiles-dir .
+
+# 5. Installation de duckdb
+curl https://install.duckdb.org | bash
+
+# 6. Installation Elementary
 
 echo
 echo "Environnement prêt. Active-le avec : source .venv/bin/activate"
